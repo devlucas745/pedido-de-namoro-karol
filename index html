@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Karol, com todo o meu amor</title>
+    
+    <!-- Tailwind CSS for modern layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Premium Romantic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at center, #18051a 0%, #030005 100%);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-serif-cinematic {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-romantic {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Ambient floating keyframe */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+
+        .floating-element {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* Typewriter Cursor animation */
+        .typewriter-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Glassmorphism containers with rich blur */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 182, 193, 0.15);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom scrollbar config */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(244, 63, 94, 0.4);
+            border-radius: 10px;
+        }
+
+        .calendar-card {
+            perspective: 1000px;
+        }
+        .calendar-inner {
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .glow-active {
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 30px rgba(244, 63, 94, 0.2); }
+            100% { box-shadow: 0 0 70px rgba(244, 63, 94, 0.5), 0 0 100px rgba(234, 179, 8, 0.2); }
+        }
+
+        /* Screenshake for the grand yes */
+        @keyframes gentleShake {
+            0%, 100% { transform: translate(0, 0); }
+            10%, 30%, 50%, 70%, 90% { transform: translate(-1px, 1px); }
+            20%, 40%, 60%, 80% { transform: translate(1px, -1px); }
+        }
+        .shake-active {
+            animation: gentleShake 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="h-full w-full relative flex flex-col justify-between text-pink-50 antialiased select-none">
+
+    <!-- Background Canvas for Stars, Dust Particles, and Floating Hearts -->
+    <canvas id="starfield" class="absolute inset-0 w-full h-full block z-0 pointer-events-none"></canvas>
+
+    <!-- Ambient Soundtrack Audio Panel -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-3">
+        <div id="music-indicator" class="hidden md:flex flex-col items-end text-xs text-pink-300 opacity-80 font-mono tracking-widest uppercase bg-black/50 px-3.5 py-1.5 rounded-full border border-pink-500/35 backdrop-blur-md">
+            <span class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-ping"></span>
+                Som Ambiente Ligado
+            </span>
+        </div>
+        <button id="toggle-audio" class="w-12 h-12 rounded-full glass-card flex items-center justify-center border border-pink-400/40 text-pink-300 hover:text-pink-100 hover:border-pink-300 transition-all duration-300 shadow-lg shadow-pink-950/40 hover:scale-105 active:scale-95" aria-label="Mudar Som">
+            <i id="audio-icon" class="fa-solid fa-volume-xmark text-lg"></i>
+        </button>
+    </div>
+
+    <!-- MAIN NARRATIVE MODULE -->
+    <main class="flex-grow flex items-center justify-center px-4 relative z-10 w-full max-w-4xl mx-auto py-12">
+
+        <!-- TELA 1: Introduction -->
+        <section id="tela-1" class="w-full flex flex-col items-center justify-center text-center space-y-8 py-6">
+            <div class="space-y-4 max-w-2xl px-2">
+                <!-- Glowing floaty heart symbol -->
+                <div class="text-pink-500/80 text-5xl mb-4 floating-element flex justify-center">
+                    <i class="fa-solid fa-heart animate-pulse drop-shadow-[0_0_15px_rgba(244,63,94,0.6)]"></i>
+                </div>
+                <h1 id="t1-text1" class="font-serif-cinematic text-2xl md:text-3xl lg:text-4xl leading-relaxed text-pink-100/95 font-light tracking-wide min-h-[90px] md:min-h-[120px]">
+                    <!-- Populated dynamically via Script -->
+                </h1>
+                <p id="t1-text2" class="font-romantic text-4xl md:text-5xl lg:text-6xl text-pink-300 opacity-0 transition-opacity duration-1000">
+                    <!-- Appears when first typewriter resolves -->
+                </p>
+            </div>
+            
+            <div id="t1-action" class="opacity-0 transition-all duration-1000 translate-y-4 pt-6">
+                <button onclick="irParaTela(2)" class="px-8 py-4 bg-gradient-to-r from-rose-600 to-pink-500 hover:from-rose-500 hover:to-pink-400 rounded-full text-white font-semibold tracking-wide flex items-center gap-3 shadow-[0_0_20px_rgba(244,63,94,0.4)] hover:shadow-[0_0_35px_rgba(244,63,94,0.7)] transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                    <i class="fa-solid fa-heart-pulse animate-pulse"></i> Começar nossa história
+                </button>
+            </div>
+        </section>
+
+        <!-- TELA 2: First message on July 4th -->
+        <section id="tela-2" class="hidden w-full flex flex-col items-center justify-center text-center space-y-6 md:space-y-8 py-6">
+            <div class="glass-card rounded-2xl p-6 md:p-10 w-full max-w-2xl text-left space-y-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-5 text-pink-100 text-8xl pointer-events-none">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                </div>
+                
+                <div class="flex items-center gap-3 text-pink-400 font-semibold tracking-wider text-sm uppercase">
+                    <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+                    O Primeiro Passo
+                </div>
+
+                <div class="space-y-4 text-pink-100/95 font-serif-cinematic text-lg md:text-xl leading-relaxed min-h-[220px]" id="t2-text-container">
+                    <!-- Text typed row by row dynamically -->
+                </div>
+            </div>
+
+            <div id="t2-action" class="opacity-0 transition-all duration-1000 translate-y-4">
+                <button onclick="irParaTela(3)" class="px-8 py-3 bg-white/10 hover:bg-white/15 border border-pink-300/30 hover:border-pink-300/50 rounded-full text-pink-200 font-medium flex items-center gap-3 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                    Continuar caminhando <i class="fa-solid fa-arrow-right-long"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- TELA 3: First date & Beautiful Calendar -->
+        <section id="tela-3" class="hidden w-full flex flex-col items-center justify-center text-center space-y-8 py-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center w-full max-w-3xl">
+                <!-- Flipping Calendar Column -->
+                <div class="md:col-span-5 flex justify-center">
+                    <div class="calendar-card w-56 h-64 relative cursor-pointer group">
+                        <div class="calendar-inner w-full h-full relative rounded-2xl shadow-2xl shadow-pink-950/50 border border-pink-400/20 bg-gradient-to-br from-rose-950/80 to-purple-950/80 p-1 flex flex-col">
+                            <!-- Header -->
+                            <div class="bg-gradient-to-r from-red-600 to-rose-600 rounded-t-xl py-3 px-4 text-center border-b border-rose-500/20">
+                                <span class="uppercase tracking-widest font-semibold text-xs text-red-100">Fevereiro</span>
+                            </div>
+                            <!-- Body -->
+                            <div class="flex-grow flex flex-col justify-center items-center bg-stone-950/80 rounded-b-xl py-4">
+                                <span class="text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-yellow-300 to-amber-500 font-serif-cinematic">21</span>
+                                <span class="text-sm font-semibold tracking-wider text-pink-200 mt-2">Sexta-feira</span>
+                                <span class="text-xs text-pink-400/60 mt-1 font-mono">2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Story Column -->
+                <div class="md:col-span-7 text-left space-y-4">
+                    <div class="flex items-center gap-3 text-pink-400 font-semibold tracking-wider text-sm uppercase">
+                        <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+                        O Encontro Marcado
+                    </div>
+                    <div id="t3-text-container" class="font-serif-cinematic text-lg md:text-xl leading-relaxed text-pink-100/95 space-y-3 min-h-[200px]">
+                        <!-- Populated step-by-step with delay -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="t3-action" class="opacity-0 transition-all duration-1000 translate-y-4 pt-4">
+                <button onclick="irParaTela(5)" class="px-8 py-3 bg-white/10 hover:bg-white/15 border border-pink-300/30 hover:border-pink-300/50 rounded-full text-pink-200 font-medium flex items-center gap-3 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                    O que sinto por você <i class="fa-solid fa-heart"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- TELA 5: Declaration & Deep Feelings -->
+        <section id="tela-5" class="hidden w-full flex flex-col items-center justify-center text-center space-y-6 md:space-y-8 py-6">
+            <div class="glass-card rounded-2xl p-6 md:p-10 w-full max-w-2xl text-center space-y-5 relative">
+                <div class="flex justify-center text-3xl text-pink-500/30">
+                    <i class="fa-solid fa-quote-left"></i>
+                </div>
+                
+                <div class="space-y-3 font-serif-cinematic text-base md:text-lg leading-relaxed text-pink-100/90 max-h-[350px] overflow-y-auto pr-2" id="t5-text-container">
+                    <!-- Text declarations loading dynamically -->
+                </div>
+
+                <div class="flex justify-center text-3xl text-pink-500/30 mt-4">
+                    <i class="fa-solid fa-quote-right"></i>
+                </div>
+            </div>
+
+            <div id="t5-action" class="opacity-0 transition-all duration-1000 translate-y-4">
+                <button onclick="irParaTelaFinal()" class="px-8 py-4 bg-gradient-to-r from-red-600 via-rose-500 to-pink-600 hover:from-red-500 hover:to-pink-500 rounded-full text-white font-semibold tracking-widest flex items-center gap-3 shadow-[0_0_25px_rgba(220,38,38,0.4)] transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 uppercase text-xs md:text-sm">
+                    Um último desejo... <i class="fa-solid fa-heart-pulse text-yellow-300"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- TELA FINAL: The Proposal Screen -->
+        <section id="tela-final" class="hidden w-full flex flex-col items-center justify-center text-center space-y-10 py-6 min-h-[80vh] relative">
+            <div id="glowing-heart-container" class="opacity-0 transition-all duration-1000 scale-90 mb-4">
+                <!-- Glowing Heart Motif -->
+                <svg class="w-40 h-40 md:w-48 md:h-48 drop-shadow-[0_0_40px_rgba(236,72,153,0.85)] filter hover:scale-105 transition-transform duration-500 mx-auto" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#heartGradient)" />
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ef4444" />
+                            <stop offset="50%" stop-color="#f43f5e" />
+                            <stop offset="100%" stop-color="#ec4899" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <!-- Intro hook -->
+            <div class="space-y-4 max-w-2xl px-2">
+                <h3 id="final-introduction-text" class="font-serif-cinematic text-xl md:text-2xl text-pink-200/90 leading-relaxed min-h-[80px]">
+                    <!-- Typed dynamically -->
+                </h3>
+            </div>
+
+            <!-- THE PROPOSAL TITLE -->
+            <div id="the-question" class="opacity-0 scale-90 transition-all duration-1000">
+                <h2 class="font-serif-cinematic text-3xl md:text-5xl lg:text-6xl font-bold tracking-wider text-pink-100 bg-clip-text drop-shadow-[0_2px_20px_rgba(244,63,94,0.7)]">
+                    ❤️ QUER NAMORAR COMIGO? ❤️
+                </h2>
+            </div>
+
+            <!-- ANSWER INTERFACE -->
+            <div id="proposal-buttons" class="opacity-0 transition-opacity duration-1000 flex flex-col sm:flex-row items-center justify-center gap-6 pt-4 w-full relative min-h-[90px]">
+                <!-- ACCEPT BUTTON -->
+                <button id="btn-sim" onclick="celebrarAceite()" class="px-10 py-5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-bold tracking-wider rounded-full text-base md:text-lg shadow-[0_0_30px_rgba(16,185,129,0.4)] hover:shadow-[0_0_45px_rgba(16,185,129,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 z-10 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check"></i> 💖 SIM, EU ACEITO!
+                </button>
+                <!-- RUNAWAY "NÃO" BUTTON -->
+                <button id="btn-nao" class="px-10 py-5 bg-stone-800/90 hover:bg-stone-700 border border-white/10 text-stone-300 font-bold tracking-wider rounded-full text-base md:text-lg hover:text-stone-100 transition-all duration-200 z-20 flex items-center gap-2 relative">
+                    <i class="fa-solid fa-circle-xmark"></i> 🤍 NÃO
+                </button>
+            </div>
+        </section>
+
+        <!-- TELA CELEBRACAO: The Grande Finale -->
+        <section id="tela-celebracao" class="hidden w-full flex flex-col items-center justify-center text-center space-y-8 py-6">
+            <div class="glass-card rounded-2xl p-6 md:p-10 w-full max-w-2xl text-center space-y-6 relative overflow-hidden glow-active">
+                <div class="text-pink-500 text-5xl floating-element">
+                    <i class="fa-solid fa-heart-circle-check animate-pulse"></i>
+                </div>
+                
+                <h2 class="font-romantic text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-300 to-pink-400">
+                    Nossa história começa de verdade agora...
+                </h2>
+
+                <div class="space-y-4 font-serif-cinematic text-base md:text-lg leading-relaxed text-pink-100/95 text-left md:px-4 max-h-[280px] overflow-y-auto pr-1" id="celebration-text-container">
+                    <!-- Dynamic validation sentences printed -->
+                </div>
+
+                <div class="border-t border-pink-500/20 pt-6 space-y-3">
+                    <p class="font-romantic text-4xl md:text-5xl text-red-400 font-semibold animate-pulse">
+                        ❤️ EU TE AMO, KAROL ❤️
+                    </p>
+                    <div class="text-xs md:text-sm text-pink-300/80 font-mono tracking-widest uppercase">
+                        <i class="fa-solid fa-calendar-days text-rose-500 mr-1"></i>
+                        21/02/2025 foi o dia em que eu descobri que era você.
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-xs text-pink-400/60 max-w-md italic animate-pulse">
+                "Agora eu só espero que este seja o começo da nossa história para sempre."
+            </p>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SIGNATURE -->
+    <footer class="relative z-10 w-full text-center pb-6 text-[10px] md:text-[11px] text-pink-400/40 font-mono tracking-widest uppercase px-4">
+        Feito especialmente para Karol com amor infinito
+    </footer>
+
+    <!-- AUDIO SYNTH ENGINE SCRIPT -->
+    <script>
+        /**
+         * Pure Web Audio API Synthesizer to output rich romantic chord and sparkle soundscapes.
+         */
+        class AtmosphericLoveSynth {
+            constructor() {
+                this.audioCtx = null;
+                this.masterGain = null;
+                this.isPlaying = false;
+                this.chordTimer = null;
+                this.chimeTimer = null;
+                // Romantic sequence progression: Dm9 -> G7/9 -> Cmaj7 -> Am9
+                this.chordProgression = [
+                    [57, 60, 64, 67, 72], // Dm9 (A3, C4, E4, G4, C5)
+                    [55, 59, 62, 65, 71], // G7/9 (G3, B3, D4, F4, B4)
+                    [48, 60, 64, 67, 71], // Cmaj7 (C3, C4, E4, G4, B4)
+                    [57, 60, 64, 67, 72]  // Am9 (A3, C4, E4, G4, C5)
+                ];
+                this.currentChordIndex = 0;
+            }
+
+            init() {
+                if (this.audioCtx) return;
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                this.audioCtx = new AudioContextClass();
+                this.masterGain = this.audioCtx.createGain();
+                this.masterGain.gain.setValueAtTime(0.25, this.audioCtx.currentTime);
+                this.masterGain.connect(this.audioCtx.destination);
+            }
+
+            play() {
+                this.init();
+                if (this.audioCtx.state === 'suspended') {
+                    this.audioCtx.resume();
+                }
+                this.isPlaying = true;
+                this.playChordLoop();
+                this.playChimesLoop();
+            }
+
+            stop() {
+                this.isPlaying = false;
+                if (this.chordTimer) clearTimeout(this.chordTimer);
+                if (this.chimeTimer) clearTimeout(this.chimeTimer);
+                if (this.masterGain) {
+                    this.masterGain.gain.linearRampToValueAtTime(0, this.audioCtx.currentTime + 1.2);
+                }
+            }
+
+            setExcitedMode() {
+                if (!this.audioCtx) return;
+                this.masterGain.gain.linearRampToValueAtTime(0.4, this.audioCtx.currentTime + 1.5);
+                // Switch progression to euphoric brighter chords
+                this.chordProgression = [
+                    [60, 64, 67, 71, 76], // Cmaj9
+                    [53, 57, 60, 64, 67], // Fmaj9
+                    [55, 59, 62, 65, 71], // G7/9
+                    [60, 64, 67, 71, 76]  // Cmaj9
+                ];
+            }
+
+            midiToFreq(note) {
+                return 440 * Math.pow(2, (note - 69) / 12);
+            }
+
+            // Rich warm synth chord padders
+            playChordLoop() {
+                if (!this.isPlaying) return;
+                
+                const now = this.audioCtx.currentTime;
+                const notes = this.chordProgression[this.currentChordIndex];
+                
+                notes.forEach((note, index) => {
+                    const osc = this.audioCtx.createOscillator();
+                    const filter = this.audioCtx.createBiquadFilter();
+                    const gain = this.audioCtx.createGain();
+
+                    osc.type = index === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(this.midiToFreq(note), now);
+                    
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(320 + (index * 80), now);
+                    filter.Q.setValueAtTime(1.5, now);
+
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.06 - (index * 0.005), now + 2);
+                    gain.gain.setValueAtTime(0.06 - (index * 0.005), now + 5.5);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 9.0);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(this.masterGain);
+
+                    osc.start(now);
+                    osc.stop(now + 9.5);
+                });
+
+                this.currentChordIndex = (this.currentChordIndex + 1) % this.chordProgression.length;
+                this.chordTimer = setTimeout(() => this.playChordLoop(), 7500);
+            }
+
+            // Glittering high notes
+            playChimesLoop() {
+                if (!this.isPlaying) return;
+
+                const now = this.audioCtx.currentTime;
+                const pentatonicScale = [60, 62, 64, 67, 69, 72, 74, 76, 79, 81]; 
+                const randomNoteIndex = Math.floor(Math.random() * pentatonicScale.length);
+                const randomNote = pentatonicScale[randomNoteIndex];
+
+                const osc = this.audioCtx.createOscillator();
+                const gain = this.audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(this.midiToFreq(randomNote), now);
+
+                gain.gain.setValueAtTime(0, now);
+                gain.gain.linearRampToValueAtTime(0.03, now + 0.15);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 3);
+
+                osc.connect(gain);
+                gain.connect(this.masterGain);
+
+                osc.start(now);
+                osc.stop(now + 3);
+
+                this.chimeTimer = setTimeout(() => this.playChimesLoop(), 1200 + Math.random() * 2500);
+            }
+        }
+
+        const loveSound = new AtmosphericLoveSynth();
+        const btnAudio = document.getElementById('toggle-audio');
+        const audioIcon = document.getElementById('audio-icon');
+        const musicIndicator = document.getElementById('music-indicator');
+
+        btnAudio.addEventListener('click', () => {
+            if (loveSound.isPlaying) {
+                loveSound.stop();
+                audioIcon.className = 'fa-solid fa-volume-xmark text-lg';
+                musicIndicator.classList.add('hidden');
+            } else {
+                loveSound.play();
+                audioIcon.className = 'fa-solid fa-volume-high text-lg animate-bounce';
+                musicIndicator.classList.remove('hidden');
+            }
+        });
+    </script>
+
+    <!-- DYNAMIC CANVAS ENGINE SCRIPT -->
+    <script>
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+
+        let stars = [];
+        let hearts = [];
+        let celebrationParticles = [];
+        let isCelebrating = false;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.floor((canvas.width * canvas.height) / 6000);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 1.5 + 0.5,
+                    brightness: Math.random(),
+                    speed: 0.004 + Math.random() * 0.012
+                });
+            }
+        }
+
+        function createBackdropHeart() {
+            if (hearts.length > 20) return;
+            hearts.push({
+                x: Math.random() * canvas.width,
+                y: canvas.height + 25,
+                size: Math.random() * 11 + 7,
+                speedY: 0.45 + Math.random() * 0.75,
+                speedX: Math.sin(Math.random() * Math.PI) * 0.25,
+                opacity: 0.15 + Math.random() * 0.2,
+                wiggle: Math.random() * 100,
+                wiggleSpeed: 0.01 + Math.random() * 0.02
+            });
+        }
+
+        function drawHeart(x, y, size, opacity) {
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            ctx.fillStyle = '#ff4d6d';
+            ctx.beginPath();
+            ctx.moveTo(x, y + size / 4);
+            ctx.quadraticCurveTo(x, y, x + size / 2, y);
+            ctx.quadraticCurveTo(x + size, y, x + size, y + size / 3);
+            ctx.quadraticCurveTo(x + size, y + size * (2/3), x + size / 2, y + size);
+            ctx.quadraticCurveTo(x, y + size * (2/3), x, y + size / 3);
+            ctx.quadraticCurveTo(x, y, x, y + size / 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // Trigger fireworks and confetti particles on acceptance
+        function triggerFireworksExplosion() {
+            const colors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#fff0f3', '#ff0a54', '#ff477e', '#ffd60a'];
+            for (let i = 0; i < 220; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const force = 1 + Math.random() * 9;
+                celebrationParticles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height * 0.45,
+                    size: Math.random() * 6 + 2,
+                    vx: Math.cos(angle) * force,
+                    vy: Math.sin(angle) * force - (Math.random() * 2.5),
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    opacity: 1,
+                    decay: 0.008 + Math.random() * 0.015,
+                    type: Math.random() > 0.4 ? 'spark' : 'heart'
+                });
+            }
+        }
+
+        function triggerContinuousCelebration() {
+            if (!isCelebrating) return;
+            const colors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#ffd60a', '#06b6d4', '#10b981'];
+            
+            if (Math.random() < 0.25) {
+                const spawnX = Math.random() * canvas.width;
+                const spawnY = Math.random() * (canvas.height * 0.7);
+                for (let i = 0; i < 35; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const force = 1 + Math.random() * 5.5;
+                    celebrationParticles.push({
+                        x: spawnX,
+                        y: spawnY,
+                        size: Math.random() * 5 + 1.5,
+                        vx: Math.cos(angle) * force,
+                        vy: Math.sin(angle) * force,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        opacity: 1,
+                        decay: 0.012 + Math.random() * 0.01,
+                        type: 'spark'
+                    });
+                }
+            }
+            setTimeout(triggerContinuousCelebration, 700);
+        }
+
+        function updateAndDraw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw and sparkle Stars
+            stars.forEach(star => {
+                star.brightness += star.speed;
+                if (star.brightness > 1 || star.brightness < 0) {
+                    star.speed = -star.speed;
+                }
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.2, star.brightness)})`;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Gentle drifting backdrop hearts
+            if (Math.random() < 0.035) createBackdropHeart();
+            for (let i = hearts.length - 1; i >= 0; i--) {
+                const h = hearts[i];
+                h.y -= h.speedY;
+                h.wiggle += h.wiggleSpeed;
+                h.x += Math.sin(h.wiggle) * 0.35 + h.speedX;
+
+                drawHeart(h.x, h.y, h.size, h.opacity);
+
+                if (h.y < -30) {
+                    hearts.splice(i, 1);
+                }
+            }
+
+            // Explosion sparks and confetti
+            for (let i = celebrationParticles.length - 1; i >= 0; i--) {
+                const p = celebrationParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.065; // gravity pull down
+                p.opacity -= p.decay;
+
+                if (p.opacity <= 0) {
+                    celebrationParticles.splice(i, 1);
+                } else {
+                    if (p.type === 'heart') {
+                        drawHeart(p.x, p.y, p.size, p.opacity);
+                    } else {
+                        ctx.fillStyle = p.color;
+                        ctx.globalAlpha = p.opacity;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.globalAlpha = 1.0;
+                    }
+                }
+            }
+
+            requestAnimationFrame(updateAndDraw);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            requestAnimationFrame(updateAndDraw);
+            iniciarNarracao();
+        });
+    </script>
+
+    <!-- INTERACTIVE NARRATIVE CONTROLLER -->
+    <script>
+        function typeWriter(elementId, text, speed, callback) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = '';
+            element.classList.add('typewriter-cursor');
+            let index = 0;
+
+            function type() {
+                if (index < text.length) {
+                    element.innerHTML += text.charAt(index);
+                    index++;
+                    setTimeout(type, speed);
+                } else {
+                    element.classList.remove('typewriter-cursor');
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        function typeWriterElement(element, text, speed, callback) {
+            let index = 0;
+            element.classList.add('typewriter-cursor');
+            function type() {
+                if (index < text.length) {
+                    element.innerHTML += text.charAt(index);
+                    index++;
+                    setTimeout(type, speed);
+                } else {
+                    element.classList.remove('typewriter-cursor');
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+
+        function irParaTela(proximaNum) {
+            const sections = document.querySelectorAll('main > section');
+            sections.forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('flex');
+            });
+
+            const targetSec = document.getElementById(`tela-${proximaNum}`);
+            targetSec.classList.remove('hidden');
+            targetSec.classList.add('flex');
+
+            if (proximaNum === 2) {
+                executarTela2();
+            } else if (proximaNum === 3) {
+                executarTela3();
+            } else if (proximaNum === 5) {
+                executarTela5();
+            }
+        }
+
+        // TELA 1 INITIALIZATION
+        function iniciarNarracao() {
+            typeWriter('t1-text1', 'Às vezes a vida coloca uma pessoa no nosso caminho quando menos esperamos.', 55, () => {
+                setTimeout(() => {
+                    const line2 = document.getElementById('t1-text2');
+                    line2.innerText = "E quando isso acontece... tudo muda.";
+                    line2.classList.remove('opacity-0');
+                    
+                    setTimeout(() => {
+                        const actionBtn = document.getElementById('t1-action');
+                        actionBtn.classList.remove('opacity-0');
+                        actionBtn.classList.remove('translate-y-4');
+                    }, 1100);
+                }, 900);
+            });
+        }
+
+        // TELA 2 IMPLEMENTATION
+        function executarTela2() {
+            const textLines = [
+                "No dia 4 de julho de 2024 eu tomei coragem para te mandar uma mensagem pela primeira vez.",
+                "Confesso que fiquei com um pé atrás.",
+                "Eu não sabia se você responderia.",
+                "Não sabia se daria certo.",
+                "Mas alguma coisa dentro de mim dizia que valia a pena tentar."
+            ];
+
+            const container = document.getElementById('t2-text-container');
+            container.innerHTML = '';
+            let lineIndex = 0;
+
+            function printRow() {
+                if (lineIndex < textLines.length) {
+                    const rowParagraph = document.createElement('p');
+                    rowParagraph.className = "opacity-0 transition-opacity duration-1000 my-2";
+                    container.appendChild(rowParagraph);
+
+                    setTimeout(() => {
+                        rowParagraph.classList.remove('opacity-0');
+                    }, 10);
+
+                    typeWriterElement(rowParagraph, textLines[lineIndex], 35, () => {
+                        lineIndex++;
+                        setTimeout(printRow, 900);
+                    });
+                } else {
+                    const btn = document.getElementById('t2-action');
+                    btn.classList.remove('opacity-0');
+                    btn.classList.remove('translate-y-4');
+                }
+            }
+            printRow();
+        }
+
+        // TELA 3 IMPLEMENTATION
+        function executarTela3() {
+            const meetingLines = [
+                "Então chegou o nosso primeiro encontro.",
+                "E naquele momento...",
+                "Quando eu olhei nos seus olhos...",
+                "Quando ouvi sua voz...",
+                "Quando vi o seu sorriso...",
+                "Eu tive uma certeza que nunca tinha sentido antes.",
+                "Ali eu já sabia que era você.",
+                "Desde aquele dia meu coração encontrou um lugar onde queria ficar."
+            ];
+
+            const container = document.getElementById('t3-text-container');
+            container.innerHTML = '';
+            let idx = 0;
+
+            function printNextLine() {
+                if (idx < meetingLines.length) {
+                    const line = document.createElement('p');
+                    line.className = "opacity-0 transition-all duration-700 font-light translate-x-2";
+                    if (idx === 6 || idx === 7) {
+                        line.className = "opacity-0 transition-all duration-700 font-semibold text-pink-300 translate-x-2";
+                    }
+                    line.innerText = meetingLines[idx];
+                    container.appendChild(line);
+
+                    setTimeout(() => {
+                        line.classList.remove('opacity-0');
+                        line.classList.remove('translate-x-2');
+                    }, 50);
+
+                    idx++;
+                    setTimeout(printNextLine, idx === 1 || idx === 5 ? 1700 : 2000);
+                } else {
+                    const btn = document.getElementById('t3-action');
+                    btn.classList.remove('opacity-0');
+                    btn.classList.remove('translate-y-4');
+                }
+            }
+
+            const calCard = document.querySelector('.calendar-inner');
+            setTimeout(() => {
+                calCard.style.transform = "rotateY(180deg)";
+                setTimeout(() => {
+                    calCard.style.transform = "rotateY(0deg)";
+                    printNextLine();
+                }, 1000);
+            }, 500);
+        }
+
+        // TELA 5 IMPLEMENTATION
+        function executarTela5() {
+            const declarations = [
+                "Você trouxe paz.",
+                "Trouxe felicidade.",
+                "Trouxe carinho.",
+                "Trouxe amor.",
+                "Você transformou dias comuns em lembranças inesquecíveis.",
+                "Hoje eu não consigo imaginar um futuro sem imaginar você nele.",
+                "Quero viver novos momentos.",
+                "Quero realizar sonhos ao seu lado.",
+                "Quero segurar sua mão em todos os desafios.",
+                "Quero estar com você nas vitórias e também nos dias difíceis.",
+                "Porque amar também é escolher ficar."
+            ];
+
+            const container = document.getElementById('t5-text-container');
+            container.innerHTML = '';
+            let idx = 0;
+
+            function printDecl() {
+                if (idx < declarations.length) {
+                    const p = document.createElement('p');
+                    p.className = "opacity-0 transition-opacity duration-1000 my-2.5 font-light text-center";
+                    if (idx >= declarations.length - 2) {
+                        p.className = "opacity-0 transition-opacity duration-1000 my-2.5 font-semibold text-rose-300 text-center";
+                    }
+
+                    p.innerText = declarations[idx];
+                    container.appendChild(p);
+
+                    setTimeout(() => {
+                        p.classList.remove('opacity-0');
+                        container.scrollTop = container.scrollHeight;
+                    }, 50);
+
+                    idx++;
+                    setTimeout(printDecl, 1700);
+                } else {
+                    const btn = document.getElementById('t5-action');
+                    btn.classList.remove('opacity-0');
+                    btn.classList.remove('translate-y-4');
+                }
+            }
+            printDecl();
+        }
+
+        // TELA FINAL INITIALIZATION
+        function irParaTelaFinal() {
+            const sections = document.querySelectorAll('main > section');
+            sections.forEach(sec => {
+                sec.classList.add('hidden');
+                sec.classList.remove('flex');
+            });
+
+            const finalSec = document.getElementById('tela-final');
+            finalSec.classList.remove('hidden');
+            finalSec.classList.add('flex');
+
+            typeWriter('final-introduction-text', "Karol...\nExiste apenas uma pergunta que pode transformar essa história em algo ainda mais bonito...", 60, () => {
+                const heart = document.getElementById('glowing-heart-container');
+                heart.classList.remove('opacity-0');
+                heart.classList.remove('scale-90');
+                
+                setTimeout(() => {
+                    const qNode = document.getElementById('the-question');
+                    qNode.classList.remove('opacity-0');
+                    qNode.classList.remove('scale-90');
+
+                    setTimeout(() => {
+                        const btns = document.getElementById('proposal-buttons');
+                        btns.classList.remove('opacity-0');
+                        setupRunawayButton();
+                    }, 1100);
+                }, 900);
+            });
+        }
+
+        // EVASIVE "NÃO" BUTTON CONTROLLER
+        function setupRunawayButton() {
+            const btnNao = document.getElementById('btn-nao');
+
+            function fugir(e) {
+                const bufferWidth = btnNao.offsetWidth;
+                const bufferHeight = btnNao.offsetHeight;
+                
+                const availableWidth = window.innerWidth - bufferWidth - 40;
+                const availableHeight = window.innerHeight - bufferHeight - 40;
+
+                const randomX = Math.max(20, Math.random() * availableWidth);
+                const randomY = Math.max(20, Math.random() * availableHeight);
+
+                btnNao.style.position = 'fixed';
+                btnNao.style.left = `${randomX}px`;
+                btnNao.style.top = `${randomY}px`;
+                btnNao.style.zIndex = '9999';
+            }
+
+            btnNao.addEventListener('mouseover', fugir);
+            btnNao.addEventListener('touchstart', (e) => {
+                e.preventDefault(); // Block mobile default tap simulation to guarantee escape trigger
+                fugir(e);
+            });
+        }
+
+        // EXCITING SUCCESS TRIGGER
+        function celebrarAceite() {
+            if (loveSound.isPlaying) {
+                loveSound.setExcitedMode();
+            } else {
+                loveSound.play();
+                loveSound.setExcitedMode();
+                audioIcon.className = 'fa-solid fa-volume-high text-lg animate-bounce';
+                musicIndicator.classList.remove('hidden');
+            }
+
+            isCelebrating = true;
+            document.body.classList.add('shake-active');
+            triggerFireworksExplosion();
+            triggerContinuousCelebration();
+
+            setTimeout(() => {
+                document.body.classList.remove('shake-active');
+            }, 550);
+
+            const finalSec = document.getElementById('tela-final');
+            finalSec.classList.add('hidden');
+            finalSec.classList.remove('flex');
+
+            const celebSec = document.getElementById('tela-celebracao');
+            celebSec.classList.remove('hidden');
+            celebSec.classList.add('flex');
+
+            const commitments = [
+                "Você acabou de realizar um dos maiores sonhos da minha vida.",
+                "Obrigado por fazer parte da minha história.",
+                "Prometo cuidar de você.",
+                "Respeitar você.",
+                "Apoiar seus sonhos.",
+                "Fazer você sorrir sempre que eu puder.",
+                "E construir ao seu lado uma linda história de amor."
+            ];
+
+            const listContainer = document.getElementById('celebration-text-container');
+            listContainer.innerHTML = '';
+            let commitmentIdx = 0;
+
+            function printCommitment() {
+                if (commitmentIdx < commitments.length) {
+                    const block = document.createElement('div');
+                    block.className = "flex items-start gap-3 opacity-0 transition-all duration-700 translate-x-3 my-2";
+                    block.innerHTML = `
+                        <span class="text-rose-500 mt-1"><i class="fa-solid fa-heart-pulse animate-pulse"></i></span>
+                        <p class="text-pink-100 font-light text-sm md:text-base">${commitments[commitmentIdx]}</p>
+                    `;
+                    listContainer.appendChild(block);
+
+                    setTimeout(() => {
+                        block.classList.remove('opacity-0');
+                        block.classList.remove('translate-x-3');
+                        listContainer.scrollTop = listContainer.scrollHeight;
+                    }, 50);
+
+                    commitmentIdx++;
+                    setTimeout(printCommitment, 1700);
+                }
+            }
+
+            setTimeout(printCommitment, 1400);
+        }
+    </script>
+</body>
+</html>
